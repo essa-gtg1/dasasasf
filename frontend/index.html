@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>مدار الصحة — منصة إدارة السكري والسمنة</title>
+  <link rel="stylesheet" href="css/style.css">
+  <meta name="theme-color" content="#083d4f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="navbar">
+  <div class="nav-logo">
+    <div class="logo-icon">🩺</div>
+    <div>
+      <div class="logo-text">مدار الصحة</div>
+      <span class="logo-sub">Health مدار</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">🏠 الرئيسية</a></li>
+    <li><a href="diabetes.html">🩸 السكري</a></li>
+    <li><a href="obesity.html">⚖️ السمنة</a></li>
+    <li><a href="dashboard.html">📊 لوحتي</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-nav-login" onclick="location.href='login.html'">دخول</button>
+    <button class="btn-nav-register" onclick="location.href='register.html'">سجل مجاناً</button>
+  </div>
+  <div class="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="badge">🏆 المنصة الصحية الأولى عربياً</div>
+      <h1 class="hero-title">
+        <span class="highlight">مدار الصحة</span><br>
+        رفيقك في رحلة<br>الحياة الصحية
+      </h1>
+      <p class="hero-desc">
+        منصة متكاملة ومتخصصة لمساعدة مرضى السكري وأصحاب الوزن الزائد على تتبع صحتهم،
+        وإدارة أدويتهم، وتحسين نمط حياتهم يوماً بعد يوم.
+      </p>
+      <div class="hero-btns">
+        <a href="register.html" class="btn btn-primary btn-lg">🚀 ابدأ مجاناً</a>
+        <a href="diabetes.html" class="btn btn-outline btn-lg">تعلّم عن السكري</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="num">537M</span>
+          <span class="label">مريض سكري عالمياً</span>
+        </div>
+        <div class="hero-stat">
+          <span class="num">90%</span>
+          <span class="label">قابل للوقاية</span>
+        </div>
+        <div class="hero-stat">
+          <span class="num">24/7</span>
+          <span class="label">مساعد ذكي</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-float">
+        <div class="glucose-display">
+          <div class="g-num">108</div>
+          <div class="g-unit">mg/dL · مستوى الجلوكوز</div>
+          <span class="g-status">✓ طبيعي</span>
+        </div>
+        <div class="mini-metrics">
+          <div class="mini-metric">
+            <span class="mm-label">⚖️ مؤشر كتلة الجسم</span>
+            <span class="mm-val">23.4</span>
+          </div>
+          <div class="mini-metric">
+            <span class="mm-label">💧 ماء اليوم</span>
+            <span class="mm-val">6 / 8</span>
+          </div>
+          <div class="mini-metric">
+            <span class="mm-label">💊 أدوية اليوم</span>
+            <span class="mm-val">2 / 2</span>
+          </div>
+          <div class="mini-metric">
+            <span class="mm-label">🏃 نشاط اليوم</span>
+            <span class="mm-val">30 دق</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURES ══ -->
+<section class="section fade-in">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">⚡ الميزات</div>
+      <h2 class="section-title">كل ما تحتاجه في <span>مكان واحد</span></h2>
+      <p class="section-desc">أدوات متكاملة لمتابعة صحتك ومساعدتك على التحكم في مرضك بثقة</p>
+    </div>
+    <div class="grid-3">
+      <div class="card fade-in">
+        <div class="card-icon teal">💉</div>
+        <h3 class="card-title">تتبع مستوى السكر</h3>
+        <p class="card-text">سجّل قراءاتك اليومية واحصل على تحليلات بصرية تُظهر تحسنك عبر الزمن مع تنبيهات فورية.</p>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon blue">💊</div>
+        <h3 class="card-title">تذكير الأدوية</h3>
+        <p class="card-text">أضف أدويتك ومواعيدها واستقبل تنبيهات ذكية حتى لا تفوتك جرعة واحدة.</p>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon green">🧮</div>
+        <h3 class="card-title">حاسبة السعرات والـ BMI</h3>
+        <p class="card-text">احسب مؤشر كتلة جسمك واحتياجك اليومي من السعرات بدقة عالية بناءً على بياناتك.</p>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon orange">🍽️</div>
+        <h3 class="card-title">خطة غذائية ذكية</h3>
+        <p class="card-text">خطط وجباتك الثلاث تلقائياً مع توزيع مثالي للبروتين والكربوهيدرات والدهون.</p>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon teal">🏃</div>
+        <h3 class="card-title">خطة تمارين مخصصة</h3>
+        <p class="card-text">اختر مستواك من مبتدئ إلى متقدم واحصل على خطة تمرين مناسبة لوضعك الصحي.</p>
+      </div>
+      <div class="card fade-in">
+        <div class="card-icon red">🤖</div>
+        <h3 class="card-title">مساعد صحي ذكي</h3>
+        <p class="card-text">اسأل مساعدنا عن أي استفسار صحي وستحصل على إجابات دقيقة في ثوانٍ.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DIABETES OVERVIEW ══ -->
+<section class="section section-alt fade-in">
+  <div class="container">
+    <div class="grid-2" style="align-items:center">
+      <div>
+        <div class="section-badge">🩸 السكري</div>
+        <h2 class="section-title">فهم <span>مرض السكري</span></h2>
+        <p style="font-size:1rem;color:var(--text-secondary);line-height:1.8;margin-bottom:24px">
+          مرض السكري (Diabetes Mellitus) هو اضطراب مزمن يؤثر على كيفية استخدام الجسم للجلوكوز.
+          يُعدّ مرض العصر الذي يصيب الملايين حول العالم، وعُمان ليست استثناءً.
+        </p>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:28px">
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <span style="font-size:20px;flex-shrink:0">🔴</span>
+            <div>
+              <div style="font-weight:700;margin-bottom:2px">النوع الأول (Type 1)</div>
+              <div style="font-size:14px;color:var(--text-secondary)">مناعي ذاتي، الجسم لا ينتج الأنسولين</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <span style="font-size:20px;flex-shrink:0">🟠</span>
+            <div>
+              <div style="font-weight:700;margin-bottom:2px">النوع الثاني (Type 2)</div>
+              <div style="font-size:14px;color:var(--text-secondary)">الأكثر شيوعاً، مقاومة للأنسولين، مرتبط بالسمنة</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <span style="font-size:20px;flex-shrink:0">🟡</span>
+            <div>
+              <div style="font-weight:700;margin-bottom:2px">سكري الحمل</div>
+              <div style="font-size:14px;color:var(--text-secondary)">يظهر أثناء الحمل وعادةً يزول بعده</div>
+            </div>
+          </div>
+        </div>
+        <a href="diabetes.html" class="btn btn-solid">📖 اقرأ المزيد عن السكري</a>
+      </div>
+      <div>
+        <div style="background:var(--grad-primary);border-radius:var(--radius-lg);padding:32px;color:white">
+          <h3 style="font-size:1.2rem;font-weight:800;margin-bottom:20px">📊 معدلات السكر الطبيعية</h3>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div style="background:rgba(255,255,255,0.1);border-radius:var(--radius);padding:14px">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span>صائم (8 ساعات)</span>
+                <span style="color:var(--accent);font-weight:700;font-size:1.1rem">70–100 mg/dL</span>
+              </div>
+              <div class="progress-bar" style="margin-top:8px"><div class="progress-fill" style="width:40%"></div></div>
+            </div>
+            <div style="background:rgba(255,255,255,0.1);border-radius:var(--radius);padding:14px">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span>بعد الأكل بساعتين</span>
+                <span style="color:var(--accent);font-weight:700;font-size:1.1rem">أقل من 140</span>
+              </div>
+              <div class="progress-bar" style="margin-top:8px"><div class="progress-fill" style="width:65%"></div></div>
+            </div>
+            <div style="background:rgba(255,255,255,0.1);border-radius:var(--radius);padding:14px">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span>مؤشر HbA1c الطبيعي</span>
+                <span style="color:var(--accent-warm);font-weight:700;font-size:1.1rem">أقل من 5.7%</span>
+              </div>
+              <div class="progress-bar" style="margin-top:8px"><div class="progress-fill" style="width:50%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ OBESITY OVERVIEW ══ -->
+<section class="section fade-in">
+  <div class="container">
+    <div class="grid-2" style="align-items:center">
+      <div>
+        <div style="background:var(--bg-section);border-radius:var(--radius-lg);padding:28px">
+          <h3 style="font-size:1.1rem;font-weight:800;margin-bottom:20px;color:var(--text-primary)">⚠️ مخاطر السمنة على الصحة</h3>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;gap:12px;padding:12px;background:white;border-radius:var(--radius)">
+              <span style="font-size:22px">❤️</span>
+              <div>
+                <div style="font-weight:600;font-size:14px">أمراض القلب والأوعية</div>
+                <div style="font-size:12px;color:var(--text-muted)">خطر أعلى بـ 3 مرات</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px;background:white;border-radius:var(--radius)">
+              <span style="font-size:22px">🩸</span>
+              <div>
+                <div style="font-weight:600;font-size:14px">سكري النوع الثاني</div>
+                <div style="font-size:12px;color:var(--text-muted)">80% من مرضى السكري يعانون السمنة</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px;background:white;border-radius:var(--radius)">
+              <span style="font-size:22px">🦴</span>
+              <div>
+                <div style="font-weight:600;font-size:14px">مشاكل المفاصل والعمود الفقري</div>
+                <div style="font-size:12px;color:var(--text-muted)">ضغط زائد على الجهاز الهيكلي</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px;background:white;border-radius:var(--radius)">
+              <span style="font-size:22px">😴</span>
+              <div>
+                <div style="font-weight:600;font-size:14px">انقطاع التنفس أثناء النوم</div>
+                <div style="font-size:12px;color:var(--text-muted)">يؤثر على جودة الحياة والتركيز</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="section-badge">⚖️ السمنة</div>
+        <h2 class="section-title">السمنة والـ<span>BMI</span></h2>
+        <p style="font-size:1rem;color:var(--text-secondary);line-height:1.8;margin-bottom:24px">
+          السمنة ليست مجرد مسألة مظهر — إنها حالة طبية معقدة تزيد من خطر الإصابة بالسكري وأمراض القلب والعديد من الأمراض المزمنة.
+          مؤشر كتلة الجسم (BMI) هو أداة قياس مهمة.
+        </p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px">
+          <div style="padding:14px;background:rgba(60,186,138,0.08);border-radius:var(--radius);border:1px solid rgba(60,186,138,0.2);text-align:center">
+            <div style="font-size:1.5rem;font-weight:800;color:#3cba8a">18.5–25</div>
+            <div style="font-size:13px;color:var(--text-secondary)">طبيعي</div>
+          </div>
+          <div style="padding:14px;background:rgba(245,166,35,0.08);border-radius:var(--radius);border:1px solid rgba(245,166,35,0.2);text-align:center">
+            <div style="font-size:1.5rem;font-weight:800;color:#f5a623">25–30</div>
+            <div style="font-size:13px;color:var(--text-secondary)">زيادة وزن</div>
+          </div>
+          <div style="padding:14px;background:rgba(224,92,92,0.08);border-radius:var(--radius);border:1px solid rgba(224,92,92,0.2);text-align:center">
+            <div style="font-size:1.5rem;font-weight:800;color:#e05c5c">30–35</div>
+            <div style="font-size:13px;color:var(--text-secondary)">سمنة درجة أولى</div>
+          </div>
+          <div style="padding:14px;background:rgba(192,57,43,0.08);border-radius:var(--radius);border:1px solid rgba(192,57,43,0.2);text-align:center">
+            <div style="font-size:1.5rem;font-weight:800;color:#c0392b">35+</div>
+            <div style="font-size:13px;color:var(--text-secondary)">سمنة مفرطة</div>
+          </div>
+        </div>
+        <a href="obesity.html" class="btn btn-solid">⚖️ احسب مؤشر كتلة جسمك</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA ══ -->
+<section style="background:var(--grad-hero);padding:72px 24px;text-align:center">
+  <div class="container">
+    <h2 style="font-size:clamp(1.8rem,3vw,2.6rem);font-weight:900;color:white;margin-bottom:16px">
+      ابدأ رحلتك الصحية اليوم 🚀
+    </h2>
+    <p style="font-size:1.05rem;color:rgba(255,255,255,0.8);margin-bottom:36px;max-width:500px;margin-right:auto;margin-left:auto">
+      سجّل مجاناً واحصل على لوحة تحكم شخصية كاملة لمتابعة صحتك
+    </p>
+    <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+      <a href="register.html" class="btn btn-primary btn-lg">سجل مجاناً الآن</a>
+      <a href="diabetes.html" class="btn btn-outline btn-lg">اعرف المزيد</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="fb-name">🩺 مدار الصحة</div>
+      <p>منصة متكاملة لمساعدة مرضى السكري وأصحاب الوزن الزائد على إدارة صحتهم وتحسين جودة حياتهم.</p>
+    </div>
+    <div class="footer-col">
+      <h4>الخدمات</h4>
+      <a href="diabetes.html">🩸 إدارة السكري</a>
+      <a href="obesity.html">⚖️ إدارة الوزن</a>
+      <a href="dashboard.html">📊 لوحة التحكم</a>
+    </div>
+    <div class="footer-col">
+      <h4>روابط</h4>
+      <a href="register.html">📝 تسجيل جديد</a>
+      <a href="login.html">🔑 تسجيل الدخول</a>
+    </div>
+    <div class="footer-col">
+      <h4>تواصل معنا</h4>
+      <a href="#">📧 info@madar-health.om</a>
+      <a href="#">📞 +968 2400 0000</a>
+      <a href="#">📍 مسقط، سلطنة عُمان</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 مدار الصحة. جميع الحقوق محفوظة.</span>
+    <span>صُنع بـ ❤️ لصحة أفضل</span>
+  </div>
+</footer>
+
+<!-- ══ CHATBOT ══ -->
+<button class="chatbot-fab" title="المساعد الصحي">🤖</button>
+<div class="chatbot-panel">
+  <div class="chat-header">
+    <div class="chat-avatar">🤖</div>
+    <div>
+      <div class="ch-name">المساعد الصحي</div>
+      <div class="ch-status">● متصل الآن</div>
+    </div>
+    <button class="close-chat">✕</button>
+  </div>
+  <div class="chat-messages">
+    <div class="msg msg-bot">👋 مرحباً! أنا مساعدك الصحي الذكي. كيف يمكنني مساعدتك اليوم؟</div>
+  </div>
+  <div class="chat-quick-btns">
+    <button class="quick-btn">ماذا آكل؟</button>
+    <button class="quick-btn">سكري مرتفع</button>
+    <button class="quick-btn">كم سعرة أحتاج؟</button>
+    <button class="quick-btn">تمارين مناسبة</button>
+  </div>
+  <div class="chat-input-area">
+    <input type="text" class="chat-input" placeholder="اكتب سؤالك...">
+    <button class="send-btn">↑</button>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

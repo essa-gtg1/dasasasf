@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>إدارة السمنة — مدار الصحة</title>
+  <link rel="stylesheet" href="css/style.css">
+  <meta name="theme-color" content="#083d4f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-logo">
+    <div class="logo-icon">🩺</div>
+    <div><div class="logo-text">مدار الصحة</div><span class="logo-sub">Health مدار</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">🏠 الرئيسية</a></li>
+    <li><a href="diabetes.html">🩸 السكري</a></li>
+    <li><a href="obesity.html" class="active">⚖️ السمنة</a></li>
+    <li><a href="dashboard.html">📊 لوحتي</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-nav-login" onclick="location.href='login.html'">دخول</button>
+    <button class="btn-nav-register" onclick="location.href='register.html'">سجل مجاناً</button>
+  </div>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section style="background:var(--grad-hero);padding:100px 24px 60px;text-align:center">
+  <div class="container">
+    <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(46,196,182,0.15);border:1px solid rgba(46,196,182,0.3);color:var(--accent);padding:6px 16px;border-radius:50px;font-size:13px;font-weight:600;margin-bottom:20px">⚖️ مركز السمنة</div>
+    <h1 style="font-size:clamp(2rem,4vw,3rem);font-weight:900;color:white;margin-bottom:16px">إدارة <span style="color:var(--accent)">الوزن والسمنة</span> بذكاء</h1>
+    <p style="font-size:1.05rem;color:rgba(255,255,255,0.8);max-width:600px;margin:0 auto 32px">
+      احسب BMI، واعرف احتياجك من السعرات، واحصل على خطة غذائية وتمرينية مخصصة لك
+    </p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a href="#bmi" class="btn btn-primary">🧮 احسب الـ BMI</a>
+      <a href="#calories" class="btn btn-outline">🔥 حاسبة السعرات</a>
+      <a href="#risk" class="btn btn-outline">🧪 اختبار المخاطر</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ OBESITY RISKS ══ -->
+<section class="section fade-in">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">⚠️ المخاطر</div>
+      <h2 class="section-title">السمنة و<span>العلاقة بالسكري</span></h2>
+    </div>
+    <div class="grid-2" style="align-items:center">
+      <div>
+        <p style="font-size:1rem;color:var(--text-secondary);line-height:1.9;margin-bottom:20px">
+          السمنة والسكري من النوع الثاني مرتبطان ارتباطاً وثيقاً — يُعدّ الوزن الزائد أحد أقوى عوامل الخطر للإصابة بالسكري.
+          الدهون الزائدة، خاصةً حول البطن، تسبب مقاومة الأنسولين.
+        </p>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="background:white;border-radius:var(--radius);padding:16px;border:1px solid var(--border);display:flex;align-items:center;gap:14px">
+            <div style="font-size:1.8rem;font-weight:900;color:var(--danger);min-width:60px;text-align:center">80%</div>
+            <div>من مرضى السكري النوع الثاني يعانون من زيادة الوزن أو السمنة</div>
+          </div>
+          <div style="background:white;border-radius:var(--radius);padding:16px;border:1px solid var(--border);display:flex;align-items:center;gap:14px">
+            <div style="font-size:1.8rem;font-weight:900;color:var(--warning);min-width:60px;text-align:center">5%</div>
+            <div>فقدان 5-7% من وزن الجسم يقلل خطر السكري بنسبة 58%</div>
+          </div>
+          <div style="background:white;border-radius:var(--radius);padding:16px;border:1px solid var(--border);display:flex;align-items:center;gap:14px">
+            <div style="font-size:1.8rem;font-weight:900;color:var(--success);min-width:60px;text-align:center">3×</div>
+            <div>السمنة تُضاعف خطر الإصابة بأمراض القلب 3 مرات</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="background:var(--bg-section);border-radius:var(--radius-lg);padding:24px">
+          <h3 style="font-weight:800;margin-bottom:18px;color:var(--text-primary)">مخاطر السمنة الصحية</h3>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px">
+              <span>🩸 سكري النوع الثاني</span>
+              <div style="display:flex;align-items:center;gap:8px">
+                <div class="progress-bar" style="width:120px"><div class="progress-fill" style="width:85%;background:var(--danger)"></div></div>
+                <span style="color:var(--danger);font-weight:700">عالي جداً</span>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px">
+              <span>❤️ أمراض القلب</span>
+              <div style="display:flex;align-items:center;gap:8px">
+                <div class="progress-bar" style="width:120px"><div class="progress-fill" style="width:75%;background:var(--danger)"></div></div>
+                <span style="color:var(--danger);font-weight:700">عالي</span>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px">
+              <span>🦴 التهاب المفاصل</span>
+              <div style="display:flex;align-items:center;gap:8px">
+                <div class="progress-bar" style="width:120px"><div class="progress-fill" style="width:65%;background:var(--warning)"></div></div>
+                <span style="color:var(--warning);font-weight:700">متوسط</span>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px">
+              <span>🩺 ارتفاع ضغط الدم</span>
+              <div style="display:flex;align-items:center;gap:8px">
+                <div class="progress-bar" style="width:120px"><div class="progress-fill" style="width:70%;background:var(--warning)"></div></div>
+                <span style="color:var(--warning);font-weight:700">عالي</span>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:14px">
+              <span>😴 اضطرابات النوم</span>
+              <div style="display:flex;align-items:center;gap:8px">
+                <div class="progress-bar" style="width:120px"><div class="progress-fill" style="width:55%;background:var(--accent)"></div></div>
+                <span style="color:var(--accent);font-weight:700">متوسط</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BMI CALCULATOR ══ -->
+<section class="section section-alt fade-in" id="bmi">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">🧮 الحاسبة</div>
+      <h2 class="section-title">حاسبة <span>مؤشر كتلة الجسم</span></h2>
+      <p class="section-desc">اعرف وضعك الصحي في ثوانٍ</p>
+    </div>
+    <div class="grid-2" style="align-items:start">
+      <div class="card">
+        <h3 style="font-weight:800;margin-bottom:20px;font-size:1.1rem">📊 أدخل بياناتك</h3>
+        <form id="bmiForm">
+          <div class="form-group">
+            <label class="form-label">⚖️ الوزن (كيلوغرام)</label>
+            <input type="number" id="bmiWeight" class="form-control" placeholder="مثال: 75" min="20" max="300" step="0.1">
+          </div>
+          <div class="form-group">
+            <label class="form-label">📏 الطول (سنتيمتر)</label>
+            <input type="number" id="bmiHeight" class="form-control" placeholder="مثال: 170" min="100" max="250">
+          </div>
+          <button type="submit" class="btn btn-solid btn-block">احسب الـ BMI الآن</button>
+        </form>
+      </div>
+      <div>
+        <div id="bmiResult" style="display:none" class="card">
+          <h3 style="font-weight:700;margin-bottom:16px;font-size:1rem">نتيجة مؤشر كتلة الجسم</h3>
+          <div style="text-align:center;padding:20px;background:var(--bg-section);border-radius:var(--radius);margin-bottom:18px">
+            <div id="bmiNum" style="font-size:3.5rem;font-weight:900;line-height:1">--</div>
+            <div id="bmiCat" style="font-size:1.2rem;font-weight:700;margin-top:8px">--</div>
+          </div>
+          <div class="bmi-bar">
+            <div class="bmi-pointer" id="bmiPointer" style="left:50%"></div>
+          </div>
+          <div class="bmi-labels" style="margin-bottom:16px">
+            <span>نقص</span><span>طبيعي</span><span>زائد</span><span>سمنة</span>
+          </div>
+          <div id="bmiAdvice" style="font-size:14px;color:var(--text-secondary);background:var(--bg-section);padding:14px;border-radius:var(--radius);line-height:1.7"></div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <h3 style="font-weight:700;margin-bottom:16px;font-size:0.95rem">📌 جدول مؤشرات BMI</h3>
+          <table class="data-table">
+            <tr><th>الفئة</th><th>نطاق BMI</th><th>الحالة</th></tr>
+            <tr><td>نقص الوزن</td><td>أقل من 18.5</td><td><span class="badge badge-low">يحتاج انتباه</span></td></tr>
+            <tr><td>طبيعي</td><td>18.5 – 24.9</td><td><span class="badge badge-normal">ممتاز</span></td></tr>
+            <tr><td>زيادة وزن</td><td>25 – 29.9</td><td><span class="badge badge-high">يحتاج انتباه</span></td></tr>
+            <tr><td>سمنة درجة 1</td><td>30 – 34.9</td><td><span class="badge badge-high">مرتفع</span></td></tr>
+            <tr><td>سمنة مفرطة</td><td>35 وما فوق</td><td><span class="badge badge-high">عالي جداً</span></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CALORIE CALCULATOR ══ -->
+<section class="section fade-in" id="calories">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">🔥 السعرات</div>
+      <h2 class="section-title">حاسبة <span>السعرات الحرارية</span></h2>
+      <p class="section-desc">اعرف احتياجك اليومي من السعرات لتحقيق هدفك</p>
+    </div>
+    <div class="grid-2" style="align-items:start">
+      <div class="card">
+        <h3 style="font-weight:800;margin-bottom:20px;font-size:1.1rem">📋 بياناتك الشخصية</h3>
+        <form id="calorieForm">
+          <div class="grid-2" style="gap:14px">
+            <div class="form-group">
+              <label class="form-label">⚖️ الوزن (كغ)</label>
+              <input type="number" id="calWeight" class="form-control" placeholder="75" min="20" max="300" step="0.1">
+            </div>
+            <div class="form-group">
+              <label class="form-label">📏 الطول (سم)</label>
+              <input type="number" id="calHeight" class="form-control" placeholder="170" min="100" max="250">
+            </div>
+            <div class="form-group">
+              <label class="form-label">🎂 العمر</label>
+              <input type="number" id="calAge" class="form-control" placeholder="30" min="10" max="100">
+            </div>
+            <div class="form-group">
+              <label class="form-label">👤 الجنس</label>
+              <select id="calGender" class="form-control">
+                <option value="male">ذكر</option>
+                <option value="female">أنثى</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">🏃 مستوى النشاط</label>
+            <select id="calActivity" class="form-control">
+              <option value="sedentary">خامل — مكتبي، لا تمارين</option>
+              <option value="light">خفيف — تمرين 1-3 أيام/أسبوع</option>
+              <option value="moderate">متوسط — تمرين 3-5 أيام</option>
+              <option value="active">نشط — تمرين 6-7 أيام</option>
+              <option value="very_active">نشط جداً — عمل بدني + تمرين</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">🎯 الهدف</label>
+            <select id="calGoal" class="form-control">
+              <option value="lose">إنقاص الوزن (−500 سعرة)</option>
+              <option value="maintain">الحفاظ على الوزن</option>
+              <option value="gain">زيادة الوزن (+500 سعرة)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-solid btn-block">احسب السعرات</button>
+        </form>
+      </div>
+      <div>
+        <div id="calorieResult" style="display:none">
+          <div class="card" style="text-align:center;margin-bottom:20px;background:var(--grad-primary);color:white;border:none">
+            <div style="font-size:14px;opacity:0.8;margin-bottom:8px">احتياجك اليومي من السعرات</div>
+            <div id="calNum" style="font-size:3rem;font-weight:900;color:var(--accent)">0</div>
+            <div style="font-size:14px;opacity:0.8;margin-top:4px">سعرة حرارية / يوم</div>
+          </div>
+          <div class="card" style="margin-bottom:20px">
+            <h3 style="font-weight:700;margin-bottom:14px;font-size:0.95rem">توزيع المغذيات الكبرى</h3>
+            <div class="grid-3" style="gap:12px;text-align:center">
+              <div style="background:rgba(60,186,138,0.08);border-radius:var(--radius);padding:14px">
+                <div id="macroProtein" style="font-size:1.5rem;font-weight:800;color:var(--success)">--</div>
+                <div style="font-size:12px;color:var(--text-muted);margin-top:4px">بروتين</div>
+              </div>
+              <div style="background:rgba(13,92,115,0.08);border-radius:var(--radius);padding:14px">
+                <div id="macroCarbs" style="font-size:1.5rem;font-weight:800;color:var(--primary)">--</div>
+                <div style="font-size:12px;color:var(--text-muted);margin-top:4px">كربوهيدرات</div>
+              </div>
+              <div style="background:rgba(245,166,35,0.08);border-radius:var(--radius);padding:14px">
+                <div id="macroFat" style="font-size:1.5rem;font-weight:800;color:var(--warning)">--</div>
+                <div style="font-size:12px;color:var(--text-muted);margin-top:4px">دهون</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="dietPlanContainer" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WORKOUT PLANS ══ -->
+<section class="section section-alt fade-in">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">🏃 التمارين</div>
+      <h2 class="section-title">خطة <span>التمارين الرياضية</span></h2>
+      <p class="section-desc">اختر مستواك واحصل على خطة تمرين مناسبة</p>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:center;margin-bottom:32px;flex-wrap:wrap">
+      <button class="btn btn-outline level-btn" data-level="مبتدئ" style="color:var(--text-primary);border-color:var(--border)">🟢 مبتدئ</button>
+      <button class="btn btn-outline level-btn" data-level="متوسط" style="color:var(--text-primary);border-color:var(--border)">🟡 متوسط</button>
+      <button class="btn btn-outline level-btn" data-level="متقدم" style="color:var(--text-primary);border-color:var(--border)">🔴 متقدم</button>
+    </div>
+    <div style="max-width:600px;margin:0 auto">
+      <div id="workoutContainer"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ RISK TEST ══ -->
+<section class="section fade-in" id="risk">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">🧪 الاختبار</div>
+      <h2 class="section-title">اختبار <span>تقييم خطر السكري</span></h2>
+      <p class="section-desc">6 أسئلة سريعة تُقيّم مدى تعرّضك للإصابة بمرض السكري</p>
+    </div>
+    <div style="max-width:680px;margin:0 auto">
+      <div id="riskContainer"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHATBOT -->
+<button class="chatbot-fab">🤖</button>
+<div class="chatbot-panel">
+  <div class="chat-header">
+    <div class="chat-avatar">🤖</div>
+    <div><div class="ch-name">المساعد الصحي</div><div class="ch-status">● متصل الآن</div></div>
+    <button class="close-chat">✕</button>
+  </div>
+  <div class="chat-messages">
+    <div class="msg msg-bot">👋 مرحباً! أنا هنا لمساعدتك في إدارة وزنك وصحتك!</div>
+  </div>
+  <div class="chat-quick-btns">
+    <button class="quick-btn">كم سعرة أحتاج؟</button>
+    <button class="quick-btn">تمارين للمبتدئين</button>
+    <button class="quick-btn">ماذا آكل؟</button>
+    <button class="quick-btn">كيف أنقص وزني؟</button>
+  </div>
+  <div class="chat-input-area">
+    <input type="text" class="chat-input" placeholder="اكتب سؤالك...">
+    <button class="send-btn">↑</button>
+  </div>
+</div>
+
+<footer style="background:var(--primary-dark);color:rgba(255,255,255,0.7);padding:24px;text-align:center;font-size:14px">
+  <p>© 2024 مدار الصحة — جميع الحقوق محفوظة | <a href="index.html" style="color:var(--accent)">العودة للرئيسية</a></p>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/calculator.js"></script>
+<style>
+  .level-btn.active { background: var(--primary) !important; color: white !important; border-color: var(--primary) !important; }
+</style>
+</body>
+</html>

@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>لوحة التحكم — مدار الصحة</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .dashboard-section { display: none; }
+    .dashboard-section.active { display: block; }
+    #section-overview { display: block; }
+  </style>
+  <meta name="theme-color" content="#083d4f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="navbar">
+  <div class="nav-logo">
+    <div class="logo-icon">🩺</div>
+    <div><div class="logo-text">مدار الصحة</div><span class="logo-sub">Health مدار</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">🏠 الرئيسية</a></li>
+    <li><a href="diabetes.html">🩸 السكري</a></li>
+    <li><a href="obesity.html">⚖️ السمنة</a></li>
+    <li><a href="dashboard.html" class="active">📊 لوحتي</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-nav-login logout-btn">🚪 خروج</button>
+  </div>
+</nav>
+
+<!-- ══ LAYOUT ══ -->
+<div class="dashboard-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-user">
+      <div class="user-avatar">👤</div>
+      <div class="su-name user-name">...</div>
+      <div class="su-level user-level">مبتدئ</div>
+      <div class="points-badge">⭐ <span class="user-points">0 نقطة</span></div>
+      <div style="margin-top:12px">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,0.5);margin-bottom:4px">
+          <span>التقدم للمستوى التالي</span>
+        </div>
+        <div class="progress-bar" style="background:rgba(255,255,255,0.1)">
+          <div class="progress-fill" id="levelBar" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-section-title">القائمة الرئيسية</div>
+    <ul class="sidebar-nav">
+      <li><a href="#" data-section="section-overview" class="active"><span class="nav-icon">📊</span> نظرة عامة</a></li>
+      <li><a href="#" data-section="section-glucose"><span class="nav-icon">💉</span> تتبع السكر</a></li>
+      <li><a href="#" data-section="section-reminders"><span class="nav-icon">💊</span> تذكير الأدوية</a></li>
+      <li><a href="#" data-section="section-weight"><span class="nav-icon">⚖️</span> متابعة الوزن</a></li>
+      <li><a href="#" data-section="section-water"><span class="nav-icon">💧</span> تذكير الماء</a></li>
+    </ul>
+
+    <div class="sidebar-section-title">الأدوات</div>
+    <ul class="sidebar-nav">
+      <li><a href="obesity.html#bmi"><span class="nav-icon">🧮</span> حاسبة BMI</a></li>
+      <li><a href="obesity.html#calories"><span class="nav-icon">🔥</span> السعرات</a></li>
+      <li><a href="obesity.html#risk"><span class="nav-icon">🧪</span> اختبار المخاطر</a></li>
+    </ul>
+
+    <div class="sidebar-section-title">الحساب</div>
+    <ul class="sidebar-nav">
+      <li><a href="#" data-section="section-profile"><span class="nav-icon">👤</span> الملف الشخصي</a></li>
+      <li><a href="#" class="logout-btn"><span class="nav-icon">🚪</span> تسجيل الخروج</a></li>
+    </ul>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- Glucose Alert Area -->
+    <div id="glucoseAlert"></div>
+
+    <!-- ══ OVERVIEW ══ -->
+    <section id="section-overview" class="dashboard-section active">
+      <div class="page-header">
+        <h1 class="page-title">مرحباً، <span class="user-name" style="color:var(--primary)">...</span> 👋</h1>
+        <p class="page-subtitle" id="todayDate">اليوم —</p>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="grid-4" style="margin-bottom:28px">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:rgba(46,196,182,0.12)">💉</div>
+          <div class="stat-info">
+            <div class="s-val" id="latestGlucose">--</div>
+            <div class="s-label">آخر قراءة سكر</div>
+            <div class="s-change"><span class="badge badge-normal" id="glucoseBadge">--</span></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:rgba(26,143,168,0.12)">⚖️</div>
+          <div class="stat-info">
+            <div class="s-val" id="currentWeight">--</div>
+            <div class="s-label">الوزن الحالي</div>
+            <div class="s-change change-ok">محدّث</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:rgba(60,186,138,0.12)">🧮</div>
+          <div class="stat-info">
+            <div class="s-val" id="bmiValue">--</div>
+            <div class="s-label">مؤشر BMI</div>
+            <div class="s-change"><span id="bmiCategory" style="font-size:12px;color:var(--text-muted)">--</span></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:rgba(232,197,71,0.12)">⭐</div>
+          <div class="stat-info">
+            <div class="s-val user-points">0</div>
+            <div class="s-label">نقاط المكافآت</div>
+            <div class="s-change change-ok user-level">مبتدئ</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="grid-2" style="margin-bottom:28px">
+        <div class="chart-container">
+          <div class="chart-header">
+            <div class="chart-title">📈 مستوى السكر — آخر 10 قراءات</div>
+            <span style="font-size:12px;color:var(--text-muted)">mg/dL</span>
+          </div>
+          <canvas id="glucoseChart" style="width:100%;height:200px"></canvas>
+        </div>
+        <div class="chart-container">
+          <div class="chart-header">
+            <div class="chart-title">📉 تتبع الوزن</div>
+            <span style="font-size:12px;color:var(--text-muted)">كيلوغرام</span>
+          </div>
+          <canvas id="weightChart" style="width:100%;height:200px"></canvas>
+        </div>
+      </div>
+
+      <!-- BMI visual + Quick Log -->
+      <div class="grid-2" style="margin-bottom:28px">
+        <div class="card">
+          <h3 style="font-weight:700;margin-bottom:16px">🧮 مؤشر كتلة الجسم</h3>
+          <div style="text-align:center;padding:16px;background:var(--bg-section);border-radius:var(--radius);margin-bottom:14px">
+            <div id="bmiValue2" style="font-size:3rem;font-weight:900;color:var(--primary)">--</div>
+            <div id="bmiCategory2" style="font-weight:600;color:var(--text-secondary);margin-top:4px">--</div>
+          </div>
+          <div class="bmi-bar">
+            <div class="bmi-pointer" id="bmiPointer" style="left:35%"></div>
+          </div>
+          <div class="bmi-labels"><span>نقص</span><span>طبيعي</span><span>زائد</span><span>سمنة</span></div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-weight:700;margin-bottom:16px">⚡ تسجيل سريع</h3>
+          <form id="glucoseForm">
+            <div class="form-group">
+              <label class="form-label">💉 مستوى السكر (mg/dL)</label>
+              <input type="number" id="glucoseInput" class="form-control" placeholder="مثال: 110" min="20" max="600">
+            </div>
+            <div class="grid-2" style="gap:12px">
+              <div class="form-group">
+                <label class="form-label">نوع القراءة</label>
+                <select id="glucoseType" class="form-control">
+                  <option value="صائم">صائم</option>
+                  <option value="بعد الأكل">بعد الأكل</option>
+                  <option value="قبل النوم">قبل النوم</option>
+                  <option value="عشوائي">عشوائي</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">ملاحظة</label>
+                <input type="text" id="glucoseNote" class="form-control" placeholder="اختياري">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-solid btn-block">💾 حفظ القراءة (+5 نقاط)</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Today's Reminders Preview -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+          <h3 style="font-weight:700">💊 تذكيرات اليوم</h3>
+          <button onclick="showSection('section-reminders')" style="background:none;border:none;color:var(--primary);font-size:13px;cursor:pointer;font-family:inherit;font-weight:600">إدارة التذكيرات ←</button>
+        </div>
+        <div id="remindersContainer">
+          <p style="text-align:center;color:var(--text-muted);padding:20px">لا توجد تذكيرات بعد — أضف دواءك أدناه</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ GLUCOSE TRACKING ══ -->
+    <section id="section-glucose" class="dashboard-section">
+      <div class="page-header">
+        <h1 class="page-title">💉 تتبع مستوى السكر</h1>
+        <p class="page-subtitle">سجّل قراءاتك اليومية وتابع تقدمك</p>
+      </div>
+
+      <div id="glucoseAlert2"></div>
+
+      <div class="grid-2" style="margin-bottom:24px;align-items:start">
+        <div class="card">
+          <h3 style="font-weight:700;margin-bottom:18px">📝 إضافة قراءة جديدة</h3>
+          <form id="glucoseForm2">
+            <div class="form-group">
+              <label class="form-label">💉 مستوى السكر (mg/dL) *</label>
+              <input type="number" id="glucoseInput2" class="form-control" placeholder="أدخل القيمة (70-400)" min="20" max="600">
+            </div>
+            <div class="form-group">
+              <label class="form-label">⏰ نوع القراءة</label>
+              <select id="glucoseType2" class="form-control">
+                <option value="صائم">صائم (قبل الأكل بـ 8 ساعات)</option>
+                <option value="بعد الأكل">بعد الأكل بساعتين</option>
+                <option value="قبل النوم">قبل النوم</option>
+                <option value="عشوائي">عشوائي</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">📝 ملاحظة</label>
+              <input type="text" id="glucoseNote2" class="form-control" placeholder="مثال: بعد الغداء، مع الدواء...">
+            </div>
+            <button type="submit" class="btn btn-solid btn-block">💾 حفظ القراءة (+5 نقاط ⭐)</button>
+          </form>
+        </div>
+
+        <div>
+          <div class="card" style="margin-bottom:16px">
+            <h3 style="font-weight:700;margin-bottom:14px;font-size:0.95rem">📊 مرجع مستويات السكر</h3>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:rgba(60,186,138,0.06);border-radius:8px;border:1px solid rgba(60,186,138,0.15);font-size:13px">
+                <span>✅ طبيعي صائم</span>
+                <strong style="color:var(--success)">70–100 mg/dL</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:rgba(60,186,138,0.06);border-radius:8px;border:1px solid rgba(60,186,138,0.15);font-size:13px">
+                <span>✅ طبيعي بعد الأكل</span>
+                <strong style="color:var(--success)">أقل من 140</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:rgba(245,166,35,0.06);border-radius:8px;border:1px solid rgba(245,166,35,0.2);font-size:13px">
+                <span>⚠️ مقدمات السكري</span>
+                <strong style="color:var(--warning)">100–125</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:rgba(224,92,92,0.06);border-radius:8px;border:1px solid rgba(224,92,92,0.15);font-size:13px">
+                <span>🚨 سكري</span>
+                <strong style="color:var(--danger)">126+ صائم</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:rgba(224,92,92,0.06);border-radius:8px;border:1px solid rgba(224,92,92,0.15);font-size:13px">
+                <span>⬇️ انخفاض خطير</span>
+                <strong style="color:var(--danger)">أقل من 70</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-container">
+            <div class="chart-header">
+              <div class="chart-title">📈 منحنى القراءات</div>
+            </div>
+            <canvas id="glucoseChart2" style="width:100%;height:180px"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Logs Table -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+          <h3 style="font-weight:700">📋 سجل القراءات</h3>
+          <span id="todayLogs" style="background:rgba(13,92,115,0.08);color:var(--primary);padding:4px 12px;border-radius:50px;font-size:13px;font-weight:600">0 قراءات اليوم</span>
+        </div>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>التاريخ</th>
+                <th>الوقت</th>
+                <th>القيمة</th>
+                <th>النوع</th>
+                <th>الحالة</th>
+              </tr>
+            </thead>
+            <tbody id="logsTableBody">
+              <tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:30px">لا توجد سجلات بعد</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ REMINDERS ══ -->
+    <section id="section-reminders" class="dashboard-section">
+      <div class="page-header">
+        <h1 class="page-title">💊 تذكير الأدوية</h1>
+        <p class="page-subtitle">أضف أدويتك ومواعيدها واستقبل تنبيهات تلقائية</p>
+      </div>
+
+      <div class="grid-2" style="align-items:start">
+        <div class="card">
+          <h3 style="font-weight:700;margin-bottom:18px">➕ إضافة دواء جديد</h3>
+          <form id="reminderForm">
+            <div class="form-group">
+              <label class="form-label">💊 اسم الدواء *</label>
+              <input type="text" id="medicineInput" class="form-control" placeholder="مثال: ميتفورمين، انسولين...">
+            </div>
+            <div class="form-group">
+              <label class="form-label">🕐 وقت الجرعة *</label>
+              <input type="time" id="timeInput" class="form-control">
+            </div>
+            <div class="form-group">
+              <label class="form-label">📝 ملاحظات إضافية</label>
+              <input type="text" id="reminderNotes" class="form-control" placeholder="مثال: قبل الأكل، مع كوب ماء...">
+            </div>
+            <button type="submit" class="btn btn-solid btn-block">💾 حفظ التذكير (+10 نقاط ⭐)</button>
+          </form>
+
+          <div class="alert alert-info" style="margin-top:16px">
+            🔔 ستتلقى تنبيهاً تلقائياً عند وقت كل جرعة إذا كان المتصفح مفتوحاً.
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h3 style="font-weight:700;margin-bottom:16px">📋 قائمة الأدوية</h3>
+            <div id="remindersContainer2">
+              <p style="text-align:center;color:var(--text-muted);padding:20px">لا توجد تذكيرات بعد</p>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:16px">
+            <h3 style="font-weight:700;margin-bottom:14px;font-size:0.95rem">💡 نصائح الأدوية</h3>
+            <div style="font-size:14px;color:var(--text-secondary);line-height:1.9">
+              <div>• تناول ميتفورمين مع الطعام لتقليل أعراض المعدة</div>
+              <div>• حقن الأنسولين تُعطى في نفس الوقت يومياً</div>
+              <div>• لا تفوّت جرعة — إذا نسيت فخذها فور تذكّرك</div>
+              <div>• احفظ الأنسولين في الثلاجة بعيداً عن التجمد</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ WEIGHT TRACKING ══ -->
+    <section id="section-weight" class="dashboard-section">
+      <div class="page-header">
+        <h1 class="page-title">⚖️ متابعة الوزن</h1>
+        <p class="page-subtitle">سجّل وزنك وتابع تقدمك نحو هدفك</p>
+      </div>
+
+      <div class="grid-2" style="align-items:start">
+        <div>
+          <div class="card" style="margin-bottom:20px">
+            <h3 style="font-weight:700;margin-bottom:18px">📝 تسجيل الوزن اليوم</h3>
+            <form id="weightForm">
+              <div class="form-group">
+                <label class="form-label">⚖️ وزنك الحالي (كيلوغرام)</label>
+                <input type="number" id="weightInput" class="form-control" placeholder="مثال: 78.5" min="20" max="300" step="0.1">
+              </div>
+              <button type="submit" class="btn btn-solid btn-block">تحديث الوزن</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3 style="font-weight:700;margin-bottom:16px">🧮 BMI الحالي</h3>
+            <div style="text-align:center;padding:20px;background:var(--bg-section);border-radius:var(--radius);margin-bottom:14px">
+              <div id="bmiValue3" style="font-size:3rem;font-weight:900;color:var(--primary)">--</div>
+              <div id="bmiCategory3" style="font-weight:600;color:var(--text-secondary);margin-top:6px">--</div>
+            </div>
+            <div class="bmi-bar">
+              <div class="bmi-pointer" id="bmiPointer2" style="left:35%"></div>
+            </div>
+            <div class="bmi-labels"><span>نقص</span><span>طبيعي</span><span>زائد</span><span>سمنة</span></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="chart-container" style="margin-bottom:20px">
+            <div class="chart-header">
+              <div class="chart-title">📉 مسار الوزن</div>
+              <span style="font-size:12px;color:var(--text-muted)">كيلوغرام</span>
+            </div>
+            <canvas id="weightChart2" style="width:100%;height:220px"></canvas>
+          </div>
+
+          <div class="card">
+            <h3 style="font-weight:700;margin-bottom:14px;font-size:0.95rem">💡 نصائح إنقاص الوزن</h3>
+            <div style="font-size:14px;color:var(--text-secondary);line-height:1.9">
+              <div>• اهدف لفقدان 0.5 – 1 كغ في الأسبوع</div>
+              <div>• قلل 500 سعرة يومياً عن احتياجك لفقد 0.5 كغ</div>
+              <div>• سجّل وزنك في نفس الوقت يومياً (الصباح صائم)</div>
+              <div>• لا تيأس من تذبذب الوزن اليومي — الاتجاه العام هو المهم</div>
+              <div>• الجمع بين النظام الغذائي والرياضة أفضل من أي منهما منفرداً</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ WATER REMINDER ══ -->
+    <section id="section-water" class="dashboard-section">
+      <div class="page-header">
+        <h1 class="page-title">💧 تذكير شرب الماء</h1>
+        <p class="page-subtitle">تابع استهلاكك اليومي من الماء</p>
+      </div>
+
+      <div style="max-width:480px;margin:0 auto">
+        <div class="card" style="text-align:center">
+          <div style="font-size:5rem;margin-bottom:16px">💧</div>
+          <div style="font-size:3.5rem;font-weight:900;color:var(--primary);line-height:1">
+            <span id="waterCount">0</span>
+            <span style="font-size:1.5rem;color:var(--text-muted)">/8</span>
+          </div>
+          <div style="font-size:14px;color:var(--text-muted);margin-top:6px;margin-bottom:20px">كوب ماء (250 مل) اليوم</div>
+
+          <div class="progress-bar" style="height:16px;margin-bottom:24px">
+            <div class="progress-fill" id="waterBar" style="width:0%;transition:width 0.5s ease"></div>
+          </div>
+
+          <button id="addWater" class="btn btn-primary btn-lg btn-block" style="margin-bottom:16px">
+            ➕ أضف كوباً من الماء
+          </button>
+
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px" id="waterCups">
+          </div>
+
+          <div class="alert alert-info">
+            💡 اشرب كوباً من الماء كل ساعتين. الترطيب الكافي يساعد في ضبط مستوى السكر وتحسين وظائف الكلى.
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:20px">
+          <h3 style="font-weight:700;margin-bottom:14px">فوائد الماء لمرضى السكري</h3>
+          <div style="display:flex;flex-direction:column;gap:10px;font-size:14px;color:var(--text-secondary)">
+            <div style="display:flex;gap:10px;align-items:flex-start">
+              <span style="color:var(--accent);font-size:18px">✓</span>
+              <span>يساعد الكلى على التخلص من الجلوكوز الزائد عبر البول</span>
+            </div>
+            <div style="display:flex;gap:10px;align-items:flex-start">
+              <span style="color:var(--accent);font-size:18px">✓</span>
+              <span>يقلل من تركيز السكر في الدم</span>
+            </div>
+            <div style="display:flex;gap:10px;align-items:flex-start">
+              <span style="color:var(--accent);font-size:18px">✓</span>
+              <span>يحسن حساسية الأنسولين</span>
+            </div>
+            <div style="display:flex;gap:10px;align-items:flex-start">
+              <span style="color:var(--accent);font-size:18px">✓</span>
+              <span>يُقلل الشهية ويساعد في إنقاص الوزن</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ PROFILE ══ -->
+    <section id="section-profile" class="dashboard-section">
+      <div class="page-header">
+        <h1 class="page-title">👤 الملف الشخصي</h1>
+        <p class="page-subtitle">إدارة بياناتك الشخصية والصحية</p>
+      </div>
+
+      <div class="grid-2" style="align-items:start">
+        <div class="card">
+          <h3 style="font-weight:700;margin-bottom:18px">✏️ تحديث البيانات</h3>
+          <form id="profileForm">
+            <div class="form-group">
+              <label class="form-label">👤 الاسم</label>
+              <input type="text" id="profileName" class="form-control">
+            </div>
+            <div class="grid-3" style="gap:12px">
+              <div class="form-group">
+                <label class="form-label">🎂 العمر</label>
+                <input type="number" id="profileAge" class="form-control" min="10" max="100">
+              </div>
+              <div class="form-group">
+                <label class="form-label">⚖️ الوزن (كغ)</label>
+                <input type="number" id="profileWeight" class="form-control" step="0.1">
+              </div>
+              <div class="form-group">
+                <label class="form-label">📏 الطول (سم)</label>
+                <input type="number" id="profileHeight" class="form-control">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-solid btn-block">حفظ التغييرات</button>
+          </form>
+        </div>
+
+        <div>
+          <div class="card" style="margin-bottom:16px">
+            <h3 style="font-weight:700;margin-bottom:16px">🏆 نظام النقاط والمستويات</h3>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--bg-section);border-radius:var(--radius)">
+                <div><div style="font-weight:600">🥉 مبتدئ</div><div style="font-size:12px;color:var(--text-muted)">0 – 49 نقطة</div></div>
+                <div class="badge badge-normal">البداية</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--bg-section);border-radius:var(--radius)">
+                <div><div style="font-weight:600">🥈 متوسط</div><div style="font-size:12px;color:var(--text-muted)">50 – 149 نقطة</div></div>
+                <div class="badge badge-low">تقدم جيد</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--bg-section);border-radius:var(--radius)">
+                <div><div style="font-weight:600">🥇 متقدم</div><div style="font-size:12px;color:var(--text-muted)">150 – 299 نقطة</div></div>
+                <div class="badge badge-high">ممتاز</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:12px;background:linear-gradient(135deg,rgba(232,197,71,0.1),rgba(46,196,182,0.1));border-radius:var(--radius);border:1px solid rgba(232,197,71,0.3)">
+                <div><div style="font-weight:600">👑 خبير</div><div style="font-size:12px;color:var(--text-muted)">300+ نقطة</div></div>
+                <div class="badge" style="background:rgba(232,197,71,0.2);color:#b8860b">أسطوري</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <h3 style="font-weight:700;margin-bottom:14px;font-size:0.95rem">كيف تكسب النقاط؟</h3>
+            <div style="font-size:14px;color:var(--text-secondary);line-height:2">
+              <div>💉 تسجيل قراءة سكر = <strong style="color:var(--primary)">+5 نقاط</strong></div>
+              <div>💊 إضافة تذكير دواء = <strong style="color:var(--primary)">+10 نقاط</strong></div>
+              <div>⚖️ تسجيل الوزن = <strong style="color:var(--primary)">+5 نقاط</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mobile Sidebar Toggle -->
+  <button class="sidebar-toggle" title="القائمة">☰</button>
+  <div class="sidebar-overlay"></div>
+</main>
+</div>
+
+<!-- CHATBOT -->
+<button class="chatbot-fab">🤖</button>
+<div class="chatbot-panel">
+  <div class="chat-header">
+    <div class="chat-avatar">🤖</div>
+    <div><div class="ch-name">المساعد الصحي</div><div class="ch-status">● متصل الآن</div></div>
+    <button class="close-chat">✕</button>
+  </div>
+  <div class="chat-messages">
+    <div class="msg msg-bot">👋 مرحباً! كيف حال مستوى سكرك اليوم؟ هل يمكنني مساعدتك؟</div>
+  </div>
+  <div class="chat-quick-btns">
+    <button class="quick-btn">سكري مرتفع ماذا أفعل؟</button>
+    <button class="quick-btn">ماذا آكل اليوم؟</button>
+    <button class="quick-btn">تمارين للسكري</button>
+    <button class="quick-btn">أهمية الماء</button>
+  </div>
+  <div class="chat-input-area">
+    <input type="text" class="chat-input" placeholder="اكتب سؤالك الصحي...">
+    <button class="send-btn">↑</button>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/dashboard.js"></script>
+<script>
+// ── Section navigation ──
+function showSection(id) {
+  document.querySelectorAll('.dashboard-section').forEach(s => s.style.display = 'none');
+  const el = document.getElementById(id);
+  if (el) { el.style.display = 'block'; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  document.querySelectorAll('.sidebar-nav a[data-section]').forEach(a => {
+    a.classList.toggle('active', a.dataset.section === id);
+  });
+}
+
+document.querySelectorAll('.sidebar-nav a[data-section]').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    showSection(link.dataset.section);
+  });
+});
+
+// ── Set today's date ──
+const dateEl = document.getElementById('todayDate');
+if (dateEl) {
+  dateEl.textContent = new Date().toLocaleDateString('ar-OM', {
+    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+  });
+}
+
+// ── Second glucose form (same handler) ──
+document.addEventListener('DOMContentLoaded', () => {
+  const gf2 = document.getElementById('glucoseForm2');
+  if (gf2) {
+    gf2.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const glucose = document.getElementById('glucoseInput2').value;
+      const type = document.getElementById('glucoseType2').value;
+      const note = document.getElementById('glucoseNote2').value;
+      if (!glucose || glucose < 20 || glucose > 600) { showToast('يرجى إدخال قيمة صحيحة (20-600)', 'warning'); return; }
+      const btn = gf2.querySelector('button[type=submit]');
+      btn.innerHTML = '<span class="spinner"></span>';
+      btn.disabled = true;
+      const data = await apiCall('/add-log', 'POST', { glucose: parseFloat(glucose), type, note });
+      if (data.error) showToast(data.error, 'danger');
+      else {
+        showToast('✅ تم حفظ القراءة! +5 نقاط', 'success');
+        gf2.reset();
+        const status = getGlucoseStatus(parseFloat(glucose));
+        if (status.alert) setTimeout(() => showToast(status.msg, status.alert, 6000), 1500);
+        // Refresh charts
+        setTimeout(async () => {
+          const logs = await apiCall('/get-logs');
+          const recent = logs.filter(l => l.glucose).sort((a, b) => new Date(a.date) - new Date(b.date)).slice(-10);
+          if (recent.length) {
+            drawLineChart('glucoseChart2', recent.map(l => formatDate(l.date)), recent.map(l => l.glucose), '', '#2ec4b6');
+            drawLineChart('glucoseChart', recent.map(l => formatDate(l.date)), recent.map(l => l.glucose), '', '#2ec4b6');
+          }
+          const tbody = document.getElementById('logsTableBody');
+          if (tbody) {
+            tbody.innerHTML = logs.filter(l => l.glucose).slice(0,20).map(log => {
+              const s = getGlucoseStatus(log.glucose);
+              return `<tr><td>${formatDate(log.date)}</td><td>${formatTime(log.date)}</td><td><strong>${log.glucose}</strong> mg/dL</td><td>${log.type||'عشوائي'}</td><td><span class="badge ${s.badge}">${s.label}</span></td></tr>`;
+            }).join('');
+          }
+          const el = document.getElementById('todayLogs');
+          const today = new Date().toDateString();
+          if (el) el.textContent = logs.filter(l => new Date(l.date).toDateString() === today).length + ' قراءات اليوم';
+        }, 300);
+      }
+      btn.innerHTML = '💾 حفظ القراءة (+5 نقاط ⭐)'; btn.disabled = false;
+    });
+  }
+
+  // Second reminders container (section-reminders)
+  async function loadReminders2() {
+    const c = document.getElementById('remindersContainer2');
+    if (!c) return;
+    const reminders = await apiCall('/get-reminders');
+    if (!reminders.length) { c.innerHTML = '<p style="text-align:center;color:var(--text-muted);padding:20px">لا توجد تذكيرات بعد</p>'; return; }
+    c.innerHTML = reminders.map(r => `
+      <div style="display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--border);border-radius:var(--radius);margin-bottom:10px;background:white">
+        <div style="width:42px;height:42px;background:rgba(13,92,115,0.08);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px">💊</div>
+        <div style="flex:1">
+          <div style="font-weight:700;font-size:15px">${r.medicine}</div>
+          <div style="font-size:13px;color:var(--text-muted)">🕐 ${r.time}${r.notes?' · '+r.notes:''}</div>
+        </div>
+        <button onclick="deleteReminder('${r.id}')" style="background:rgba(224,92,92,0.1);color:var(--danger);border:none;border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer">حذف</button>
+      </div>`).join('');
+  }
+  loadReminders2();
+
+  // Profile form
+  const pf = document.getElementById('profileForm');
+  if (pf) {
+    pf.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('profileName').value;
+      const age = document.getElementById('profileAge').value;
+      const weight = document.getElementById('profileWeight').value;
+      const height = document.getElementById('profileHeight').value;
+      const data = await apiCall('/update-profile', 'PUT', { name, age: parseInt(age), weight: parseFloat(weight), height: parseFloat(height) });
+      if (data.error) showToast(data.error, 'danger');
+      else { showToast('✅ تم تحديث ملفك الشخصي', 'success'); currentUser = data.user; renderUser(); }
+    });
+    // Pre-fill
+    setTimeout(() => {
+      if (currentUser) {
+        document.getElementById('profileName').value = currentUser.name || '';
+        document.getElementById('profileAge').value = currentUser.age || '';
+        document.getElementById('profileWeight').value = currentUser.weight || '';
+        document.getElementById('profileHeight').value = currentUser.height || '';
+      }
+    }, 1000);
+  }
+
+  // Water cups visual
+  function renderWaterCups() {
+    const c = document.getElementById('waterCups');
+    if (!c) return;
+    const count = parseInt(localStorage.getItem('water_today') || 0);
+    c.innerHTML = Array.from({length: 8}, (_, i) => `
+      <div style="text-align:center;font-size:1.8rem;opacity:${i < count ? 1 : 0.2};transition:opacity 0.3s">💧</div>
+    `).join('');
+  }
+  renderWaterCups();
+  const addWaterBtn = document.getElementById('addWater');
+  if (addWaterBtn) {
+    addWaterBtn.addEventListener('click', () => setTimeout(renderWaterCups, 100));
+  }
+
+  // Weight section BMI sync
+  setTimeout(() => {
+    if (currentUser && currentUser.weight && currentUser.height) {
+      const bmi = calcBMI(currentUser.weight, currentUser.height);
+      const cat = getBMICategory(parseFloat(bmi));
+      ['bmiValue2','bmiValue3'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) { el.textContent = bmi; el.style.color = cat.color; }
+      });
+      ['bmiCategory2','bmiCategory3'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) { el.textContent = cat.label; el.style.color = cat.color; }
+      });
+      const p2 = document.getElementById('bmiPointer2');
+      if (p2) p2.style.left = cat.pos + '%';
+    }
+  }, 1500);
+});
+</script>
+</body>
+</html>

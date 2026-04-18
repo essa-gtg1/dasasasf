@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>تسجيل الدخول — مدار الصحة</title>
+  <link rel="stylesheet" href="css/style.css">
+  <meta name="theme-color" content="#083d4f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-logo">
+    <div class="logo-icon">🩺</div>
+    <div>
+      <div class="logo-text">مدار الصحة</div>
+      <span class="logo-sub">Health مدار</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">🏠 الرئيسية</a></li>
+    <li><a href="diabetes.html">🩸 السكري</a></li>
+    <li><a href="obesity.html">⚖️ السمنة</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-nav-register" onclick="location.href='register.html'">سجل مجاناً</button>
+  </div>
+</nav>
+
+<div class="auth-page">
+  <div class="auth-box">
+    <div class="auth-logo">
+      <div class="al-icon">🔑</div>
+      <h2>تسجيل الدخول</h2>
+      <p>أدخل بياناتك للوصول إلى حسابك</p>
+    </div>
+
+    <form id="loginForm" autocomplete="off">
+      <div class="form-group">
+        <label class="form-label">📧 البريد الإلكتروني</label>
+        <input type="email" id="email" class="form-control" placeholder="example@email.com" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">🔒 كلمة المرور</label>
+        <div style="position:relative">
+          <input type="password" id="password" class="form-control" placeholder="كلمة المرور" required style="padding-left:44px">
+          <button type="button" class="toggle-password" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);background:none;border:none;font-size:18px;cursor:pointer;color:var(--text-muted)">👁️</button>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-solid btn-block" style="margin-top:8px">تسجيل الدخول</button>
+    </form>
+
+    <div class="auth-switch">
+      ليس لديك حساب؟ <a href="register.html">سجّل الآن مجاناً</a>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

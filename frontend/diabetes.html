@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>إدارة السكري — مدار الصحة</title>
+  <link rel="stylesheet" href="css/style.css">
+  <meta name="theme-color" content="#083d4f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-logo">
+    <div class="logo-icon">🩺</div>
+    <div>
+      <div class="logo-text">مدار الصحة</div>
+      <span class="logo-sub">Health مدار</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">🏠 الرئيسية</a></li>
+    <li><a href="diabetes.html" class="active">🩸 السكري</a></li>
+    <li><a href="obesity.html">⚖️ السمنة</a></li>
+    <li><a href="dashboard.html">📊 لوحتي</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-nav-login" onclick="location.href='login.html'">دخول</button>
+    <button class="btn-nav-register" onclick="location.href='register.html'">سجل مجاناً</button>
+  </div>
+  <div class="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- ══ PAGE HERO ══ -->
+<section style="background:var(--grad-hero);padding:100px 24px 60px;text-align:center">
+  <div class="container">
+    <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(46,196,182,0.15);border:1px solid rgba(46,196,182,0.3);color:var(--accent);padding:6px 16px;border-radius:50px;font-size:13px;font-weight:600;margin-bottom:20px">
+      🩸 مركز السكري
+    </div>
+    <h1 style="font-size:clamp(2rem,4vw,3rem);font-weight:900;color:white;margin-bottom:16px">
+      كل ما تحتاج معرفته عن <span style="color:var(--accent)">مرض السكري</span>
+    </h1>
+    <p style="font-size:1.05rem;color:rgba(255,255,255,0.8);max-width:600px;margin:0 auto 32px">
+      من الأعراض والأسباب إلى الوقاية وإدارة المرض — دليلك الشامل والموثوق
+    </p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a href="#about" class="btn btn-primary">ما هو السكري؟</a>
+      <a href="#prevention" class="btn btn-outline">الوقاية والعلاج</a>
+      <a href="dashboard.html" class="btn btn-outline">سجّل قراءتك الآن</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHAT IS DIABETES ══ -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-badge">📚 التعريف</div>
+      <h2 class="section-title">ما هو <span>مرض السكري</span>؟</h2>
+    </div>
+    <div class="grid-2" style="align-items:start" class="fade-in">
+      <div>
+        <p style="font-size:1rem;color:var(--text-secondary);line-height:1.9;margin-bottom:18px">
+          مرض السكري (Diabetes Mellitus) هو اضطراب استقلابي مزمن يتميز بارتفاع مستويات سكر الدم (الجلوكوز)
+          نتيجة خلل في إفراز الأنسولين أو عمله أو كليهما معاً.
+        </p>
+        <p style="font-size:1rem;color:var(--text-secondary);line-height:1.9;margin-bottom:18px">
+          الأنسولين هرمون تفرزه غدة البنكرياس ويعمل كـ"مفتاح" يفتح أبواب الخلايا لدخول الجلوكوز
+          وتحويله إلى طاقة. عند الإصابة بالسكري، يتراكم الجلوكوز في الدم بدلاً من دخول الخلايا.
+        </p>
+        <div style="background:var(--bg-section);border-radius:var(--radius);padding:20px;border-right:4px solid var(--primary)">
+          <div style="font-weight:700;margin-bottom:8px;color:var(--primary)">📌 حقيقة مهمة</div>
+          <div style="font-size:14px;color:var(--text-secondary)">
+            يعاني أكثر من 537 مليون شخص من السكري حول العالم — وهذا الرقم في ازدياد مستمر.
+            90% من الحالات هي من النوع الثاني وقابلة للوقاية.
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-weight:800;margin-bottom:18px;color:var(--text-primary)">أنواع مرض السكري</h3>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="background:white;border-radius:var(--radius);padding:18px;border:1px solid var(--border);border-right:4px solid #e05c5c">
+            <div style="font-weight:700;margin-bottom:6px;font-size:15px">🔴 النوع الأول — Type 1</div>
+            <p style="font-size:14px;color:var(--text-secondary);line-height:1.7">
+              مرض مناعي ذاتي يهاجم فيه الجهاز المناعي خلايا البيتا في البنكرياس. لا ينتج الجسم أنسولين إطلاقاً.
+              يحتاج المريض لحقن الأنسولين يومياً. يبدأ عادةً في الطفولة أو الشباب.
+            </p>
+          </div>
+          <div style="background:white;border-radius:var(--radius);padding:18px;border:1px solid var(--border);border-right:4px solid #f5a623">
+            <div style="font-weight:700;margin-bottom:6px;font-size:15px">🟠 النوع الثاني — Type 2</div>
+            <p style="font-size:14px;color:var(--text-secondary);line-height:1.7">
+              الأكثر شيوعاً (90% من الحالات). يُنتج الجسم أنسولين لكن الخلايا لا تستجيب له (مقاومة الأنسولين).
+              مرتبط بالسمنة وقلة النشاط البدني. قابل للعلاج بتغيير نمط الحياة.
+            </p>
+          </div>
+          <div style="background:white;border-radius:var(--radius);padding:18px;border:1px solid var(--border);border-right:4px solid #2ec4b6">
+            <div style="font-weight:700;margin-bottom:6px;font-size:15px">🟢 سكري الحمل — Gestational</div>
+            <p style="font-size:14px;color:var(--text-secondary);line-height:1.7">
+              يظهر خلال الحمل ويزول عادةً بعد الولادة. لكنه يزيد من خطر إصابة الأم بالنوع الثاني لاحقاً.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SYMPTOMS ══ -->
+<section class="section section-alt" id="symptoms">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="section-badge">🔍 الأعراض</div>
+      <h2 class="section-title">أعراض <span>مرض السكري</span></h2>
+      <p class="section-desc">تعرف على العلامات التحذيرية المبكرة</p>
+    </div>
+    <div class="grid-4 fade-in">
+      <div class="card" style="text-align:center">
+        <div style="font-size:2.5rem;margin-bottom:12px">💧</div>
+        <h3 class="card-title">العطش المفرط</h3>
+        <p class="card-text">شعور دائم بالعطش حتى بعد الشرب، نتيجة محاولة الكلى التخلص من السكر الزائد</p>
+      </div>
+      <div class="card" style="text-align:center">
+        <div style="font-size:2.5rem;margin-bottom:12px">🚽</div>
+        <h3 class="card-title">كثرة التبول</h3>
+        <p class="card-text">الحاجة المتكررة للتبول، خاصةً ليلاً، بسبب محاولة الجسم التخلص من الجلوكوز الزائد</p>
+      </div>
+      <div class="card" style="text-align:center">
+        <div style="font-size:2.5rem;margin-bottom:12px">😴</div>
+        <h3 class="card-title">التعب والإرهاق</h3>
+        <p class="card-text">إرهاق مستمر لأن الخلايا لا تحصل على الجلوكوز كوقود كافٍ</p>
+      </div>
+      <div class="card" style="text-align:center">
+        <div style="font-size:2.5rem;margin-bottom:12px">⚖️</div>
+        <h3 class="card-title">فقدان الوزن</h3>
+        <p class="card-text">فقدان الوزن غير المبرر رغم الأكل الطبيعي أو الزائد</p>
+      </div>
+      <div class="card" style="text-align:center">
+        <div style="font-size:2.5rem;margin-bottom:12px">👁️</div>
+        <h3 class="card-title">ضبابية الرؤية</h3>
+        <p class="card-text">تغيرات في الرؤية نتيجة تأثير السكر على عدسة العين</p>
+      </div>
+      <div class="card" style="text-align:center">
+        <div style="font-size:2.5rem;margin-bottom:12px">🩹</div>
+        <h3 class="card-title">بطء التئام الجروح</h3>
+        <p class="card-text">الجروح والكدمات تلتئم ببطء بسبب ضعف الدورة الدموية</p>
+      </div>
+      <div class="card" style="text-align:center">
+        <div style="font-size:2.5rem;margin-bottom:12px">🦶</div>
+        <h3 class="card-title">تنميل الأطراف</h3>
+        <p class="card-text">إحساس بالتنميل أو الوخز في اليدين والقدمين (اعتلال الأعصاب)</p>
+      </div>
+      <div class="card" style="text-align:center">
+        <div style="font-size:2.5rem;margin-bottom:12px">🍽️</div>
+        <h3 class="card-title">الجوع المتكرر</h3>
+        <p class="card-text">شعور متكرر بالجوع حتى بعد تناول الطعام، لأن الخلايا تفتقر للطاقة</p>
+      </div>
+    </div>
+    <div class="alert alert-warning fade-in" style="margin-top:24px">
+      ⚠️ إذا لاحظت أكثر من علامتين من هذه الأعراض، يُنصح بالتوجه فوراً لإجراء فحص مستوى السكر. لا تتجاهل الأعراض المبكرة!
+    </div>
+  </div>
+</section>
+
+<!-- ══ CAUSES ══ -->
+<section class="section fade-in">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">⚡ الأسباب</div>
+      <h2 class="section-title">أسباب <span>الإصابة بالسكري</span></h2>
+    </div>
+    <div class="grid-2">
+      <div>
+        <h3 style="font-weight:800;margin-bottom:18px;font-size:1.1rem">عوامل لا يمكن التحكم بها</h3>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;gap:12px;padding:14px;background:white;border-radius:var(--radius);border:1px solid var(--border)">
+            <span style="font-size:22px">🧬</span>
+            <div>
+              <div style="font-weight:600;margin-bottom:2px">الوراثة والتاريخ العائلي</div>
+              <div style="font-size:13px;color:var(--text-secondary)">وجود أقارب مصابين يرفع الخطر بشكل كبير</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;padding:14px;background:white;border-radius:var(--radius);border:1px solid var(--border)">
+            <span style="font-size:22px">🎂</span>
+            <div>
+              <div style="font-weight:600;margin-bottom:2px">التقدم في العمر</div>
+              <div style="font-size:13px;color:var(--text-secondary)">الخطر يزيد بعد سن الـ 45</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;padding:14px;background:white;border-radius:var(--radius);border:1px solid var(--border)">
+            <span style="font-size:22px">🏃‍♀️</span>
+            <div>
+              <div style="font-weight:600;margin-bottom:2px">الجنس</div>
+              <div style="font-size:13px;color:var(--text-secondary)">بعض الدراسات تشير لفروق بين الجنسين</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-weight:800;margin-bottom:18px;font-size:1.1rem">عوامل يمكن التحكم بها ✅</h3>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;gap:12px;padding:14px;background:white;border-radius:var(--radius);border:1px solid rgba(60,186,138,0.3)">
+            <span style="font-size:22px">🍔</span>
+            <div>
+              <div style="font-weight:600;margin-bottom:2px">السمنة وزيادة الوزن</div>
+              <div style="font-size:13px;color:var(--text-secondary)">تراكم الدهون يقلل حساسية الأنسولين</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;padding:14px;background:white;border-radius:var(--radius);border:1px solid rgba(60,186,138,0.3)">
+            <span style="font-size:22px">🛋️</span>
+            <div>
+              <div style="font-weight:600;margin-bottom:2px">الخمول وقلة النشاط</div>
+              <div style="font-size:13px;color:var(--text-secondary)">العضلات النشطة تستخدم الجلوكوز بفعالية أكبر</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;padding:14px;background:white;border-radius:var(--radius);border:1px solid rgba(60,186,138,0.3)">
+            <span style="font-size:22px">🍩</span>
+            <div>
+              <div style="font-weight:600;margin-bottom:2px">النظام الغذائي غير الصحي</div>
+              <div style="font-size:13px;color:var(--text-secondary)">الإفراط في السكريات المكررة والدهون المشبعة</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;padding:14px;background:white;border-radius:var(--radius);border:1px solid rgba(60,186,138,0.3)">
+            <span style="font-size:22px">😰</span>
+            <div>
+              <div style="font-weight:600;margin-bottom:2px">التوتر والضغط النفسي</div>
+              <div style="font-size:13px;color:var(--text-secondary)">هرمونات الإجهاد ترفع مستوى السكر في الدم</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PREVENTION ══ -->
+<section class="section section-alt fade-in" id="prevention">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">🛡️ الوقاية</div>
+      <h2 class="section-title">كيف <span>تقي نفسك</span> من السكري؟</h2>
+      <p class="section-desc">تغييرات صغيرة في نمط حياتك يمكن أن تصنع فارقاً كبيراً</p>
+    </div>
+    <div class="grid-3">
+      <div class="card" style="border-top:4px solid var(--success)">
+        <div class="card-icon green">🥗</div>
+        <h3 class="card-title">تغذية صحية متوازنة</h3>
+        <ul style="font-size:14px;color:var(--text-secondary);line-height:2;padding-right:16px">
+          <li>تناول كميات وفيرة من الخضروات والفواكه</li>
+          <li>اختر الحبوب الكاملة بدل المكررة</li>
+          <li>قلّل السكريات والمشروبات الغازية</li>
+          <li>احرص على البروتين الخالي من الدهون</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:4px solid var(--primary)">
+        <div class="card-icon blue">🏃</div>
+        <h3 class="card-title">النشاط البدني المنتظم</h3>
+        <ul style="font-size:14px;color:var(--text-secondary);line-height:2;padding-right:16px">
+          <li>150 دقيقة أسبوعياً من النشاط المتوسط</li>
+          <li>المشي السريع بعد الوجبات مفيد جداً</li>
+          <li>قلّل الجلوس المطوّل بفترات راحة</li>
+          <li>ادمج تمارين المقاومة مرتين أسبوعياً</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:4px solid var(--accent)">
+        <div class="card-icon teal">⚖️</div>
+        <h3 class="card-title">الحفاظ على الوزن الصحي</h3>
+        <ul style="font-size:14px;color:var(--text-secondary);line-height:2;padding-right:16px">
+          <li>كل كيلوغرام تفقده يحسن حساسية الأنسولين</li>
+          <li>استهدف BMI بين 18.5 و24.9</li>
+          <li>قلّل دهون البطن تحديداً</li>
+          <li>الفقدان التدريجي أثبت ديمومةً</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:4px solid var(--warning)">
+        <div class="card-icon orange">🩺</div>
+        <h3 class="card-title">فحوصات دورية منتظمة</h3>
+        <ul style="font-size:14px;color:var(--text-secondary);line-height:2;padding-right:16px">
+          <li>فحص سكر الدم الصائم سنوياً</li>
+          <li>فحص HbA1c كل 3-6 أشهر</li>
+          <li>راقب ضغط الدم والكوليسترول</li>
+          <li>فحص شامل للكلى والعينين</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:4px solid var(--danger)">
+        <div class="card-icon red">😴</div>
+        <h3 class="card-title">النوم الكافي وإدارة التوتر</h3>
+        <ul style="font-size:14px;color:var(--text-secondary);line-height:2;padding-right:16px">
+          <li>نم 7-8 ساعات ليلياً بانتظام</li>
+          <li>مارس تمارين التنفس والتأمل</li>
+          <li>تجنب التوتر المزمن</li>
+          <li>اجتنب التدخين والكحول تماماً</li>
+        </ul>
+      </div>
+      <div class="card" style="border-top:4px solid var(--primary-light)">
+        <div class="card-icon blue">💧</div>
+        <h3 class="card-title">الترطيب الكافي</h3>
+        <ul style="font-size:14px;color:var(--text-secondary);line-height:2;padding-right:16px">
+          <li>اشرب 8-10 أكواب ماء يومياً</li>
+          <li>الماء يساعد في ضبط مستوى السكر</li>
+          <li>تجنب المشروبات السكرية</li>
+          <li>شرب الماء قبل الوجبات يقلل الشهية</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ HOSPITAL CONTACTS ══ -->
+<section class="section fade-in">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-badge">🏥 مستشفيات عُمان</div>
+      <h2 class="section-title">مراكز <span>طب السكري</span> في عُمان</h2>
+      <p class="section-desc">تواصل مع أفضل المراكز المتخصصة في علاج ومتابعة مرضى السكري</p>
+    </div>
+    <div class="grid-3">
+      <div class="hospital-card fade-in">
+        <div class="hosp-icon">🏥</div>
+        <div>
+          <div class="hosp-name">مستشفى السلطان قابوس الجامعي</div>
+          <div class="hosp-phone">📞 2414 4444</div>
+          <div class="hosp-location">📍 مسقط — الخوض</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px">مركز متخصص لطب الغدد الصماء والسكري</div>
+        </div>
+      </div>
+      <div class="hospital-card fade-in">
+        <div class="hosp-icon">🏥</div>
+        <div>
+          <div class="hosp-name">مستشفى الرحمة الخاص</div>
+          <div class="hosp-phone">📞 2469 2296</div>
+          <div class="hosp-location">📍 مسقط — الخوض</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px">عيادة تخصصية لأمراض السكري والغدة الدرقية</div>
+        </div>
+      </div>
+      <div class="hospital-card fade-in">
+        <div class="hosp-icon">🏥</div>
+        <div>
+          <div class="hosp-name">مستشفى مسقط الخاص</div>
+          <div class="hosp-phone">📞 2458 2666</div>
+          <div class="hosp-location">📍 مسقط — روي</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px">وحدة متخصصة لرعاية مرضى السكري</div>
+        </div>
+      </div>
+      <div class="hospital-card fade-in">
+        <div class="hosp-icon">🏥</div>
+        <div>
+          <div class="hosp-name">مستشفى النهضة</div>
+          <div class="hosp-phone">📞 2456 5600</div>
+          <div class="hosp-location">📍 مسقط — بوشر</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px">طب الغدد الصماء وأمراض السكري</div>
+        </div>
+      </div>
+      <div class="hospital-card fade-in">
+        <div class="hosp-icon">🚑</div>
+        <div>
+          <div class="hosp-name">الإسعاف والطوارئ</div>
+          <div class="hosp-phone">📞 9999</div>
+          <div class="hosp-location">📍 سلطنة عُمان</div>
+          <div style="font-size:12px;color:var(--danger);margin-top:4px">للحالات الطارئة فقط</div>
+        </div>
+      </div>
+      <div class="hospital-card fade-in">
+        <div class="hosp-icon">🏥</div>
+        <div>
+          <div class="hosp-name">وزارة الصحة — الرقم الصحي</div>
+          <div class="hosp-phone">📞 1999</div>
+          <div class="hosp-location">📍 مسقط، سلطنة عُمان</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px">استشارات صحية مجانية على مدار الساعة</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA ══ -->
+<section style="background:var(--grad-hero);padding:60px 24px;text-align:center">
+  <div class="container">
+    <h2 style="font-size:2rem;font-weight:900;color:white;margin-bottom:14px">هل أنت معرّض للإصابة بالسكري؟</h2>
+    <p style="color:rgba(255,255,255,0.8);margin-bottom:28px;font-size:1rem">اكتشف درجة خطورتك من خلال اختبارنا السريع المجاني</p>
+    <a href="obesity.html#risk" class="btn btn-primary btn-lg">🧪 أجرِ اختبار المخاطر</a>
+  </div>
+</section>
+
+<!-- CHATBOT -->
+<button class="chatbot-fab">🤖</button>
+<div class="chatbot-panel">
+  <div class="chat-header">
+    <div class="chat-avatar">🤖</div>
+    <div><div class="ch-name">المساعد الصحي</div><div class="ch-status">● متصل الآن</div></div>
+    <button class="close-chat">✕</button>
+  </div>
+  <div class="chat-messages">
+    <div class="msg msg-bot">👋 مرحباً! لديك أسئلة عن السكري؟ أنا هنا للمساعدة!</div>
+  </div>
+  <div class="chat-quick-btns">
+    <button class="quick-btn">ماذا آكل؟</button>
+    <button class="quick-btn">سكري مرتفع</button>
+    <button class="quick-btn">سكري منخفض</button>
+    <button class="quick-btn">تمارين مناسبة</button>
+  </div>
+  <div class="chat-input-area">
+    <input type="text" class="chat-input" placeholder="اكتب سؤالك...">
+    <button class="send-btn">↑</button>
+  </div>
+</div>
+
+<footer style="background:var(--primary-dark);color:rgba(255,255,255,0.7);padding:24px;text-align:center;font-size:14px">
+  <p>© 2024 مدار الصحة — جميع الحقوق محفوظة | <a href="index.html" style="color:var(--accent)">العودة للرئيسية</a></p>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
